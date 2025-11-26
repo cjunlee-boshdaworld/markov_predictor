@@ -1,0 +1,1 @@
+Apply simple trading rule, compute P&L

@@ -1,0 +1,50 @@
+data:
+  mode: synthetic                        # switch from synthetic to csv when ready
+  csv:
+    quotes_csv: "data/raw/aapl_quotes_2025-10-08.csv"
+    # optional:
+    trades_csv: null
+    timezone: "UTC"               # set if your CSV timestamps need conversion
+  synthetic:
+    duration_s: 3600
+    start_price: 100.00
+    base_spread: 0.02
+    volatility_per_step: 0.003
+    seed: 42
+
+symbol: "AAPL"                     # used in report labels/plots
+
+window:
+  start: "2025-10-08T13:35:00Z"    # filter window (UTC)
+  end:   "2025-10-08T19:55:00Z"
+
+sampling:
+  dt_ms: 200
+  forward_fill_limit_ms: 5000
+
+labeling:
+  tau_price: 0.01
+  states: [D, F, U]
+
+markov:
+  smoothing_alpha: 0.5
+
+backtest:
+  # If you want a more realistic cost model:
+  cost_model: constant            # constant | dynamic_spread_plus_fees
+  cost_per_round_trip: 0.02
+  fee_per_share_each_way: 0.003   # ignored if cost_model=constant
+  slippage_round_trip: 0.004      # ignored if cost_model=constant
+  hold_steps: 1
+
+output:
+  dir_out: "out"
+  write_tables: true
+  write_plots: true
+  write_report: true
+
+report:
+  title: "Microstructure Markov Forecaster — AAPL"
+  author: "CJL"
+  notes: "Δt=200ms, τ=1 tick; synthetic until CSV is ready."
+  timezone: "UTC"
